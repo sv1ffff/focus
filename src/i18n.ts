@@ -120,10 +120,13 @@ export type T = (key: string) => string
 
 export const localeOf = (lang: Lang) => (lang === 'ar' ? 'ar-EG' : 'en-US')
 
-export const fmtInt = (lang: Lang, n: number) => new Intl.NumberFormat(localeOf(lang)).format(n)
+// Numbers stay in Latin digits in every language: easier to read at a glance.
+const NUM = 'en-US'
 
-export const fmtPad = (lang: Lang, n: number) =>
-  new Intl.NumberFormat(localeOf(lang), {
+export const fmtInt = (_lang: Lang, n: number) => new Intl.NumberFormat(NUM).format(n)
+
+export const fmtPad = (_lang: Lang, n: number) =>
+  new Intl.NumberFormat(NUM, {
     minimumIntegerDigits: 2,
     useGrouping: false
   }).format(n)
